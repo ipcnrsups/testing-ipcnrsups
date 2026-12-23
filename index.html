@@ -1,124 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome - Komite PPI-PPRA RSUP Surabaya</title>
-
-<style>
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eaf4fc, #ffffff);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.container {
-    background: white;
-    max-width: 750px;
-    margin: 25px;
-    padding: 50px;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-}
-
-.label {
-    color: #1684c7;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-h1 {
-    color: #123b61;
-    font-size: 32px;
-    margin-bottom: 25px;
-}
-
-p {
-    color: #5e7185;
-    font-size: 16px;
-    line-height: 1.9;
-    text-align: justify;
-}
-
-.tagline {
-    margin-top: 30px;
-    padding: 17px;
-    background: #eaf4fc;
-    color: #1768a6;
-    border-radius: 10px;
-    font-weight: bold;
-    font-style: italic;
-}
-
-footer {
-    margin-top: 30px;
-    color: #8999a8;
-    font-size: 12px;
-}
-
-@media(max-width:600px) {
-    .container {
-        padding: 30px 22px;
-    }
-    h1 {
-        font-size: 25px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+    <meta name="theme-color" content="#123b61">
+    <title>Spreadsheet Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
-
 <body>
+    <main id="loginView" class="login-view">
+        <section class="login-card" aria-labelledby="loginTitle">
+            <div class="brand-mark" aria-hidden="true">S</div>
+            <p class="eyebrow">Spreadsheet Manager</p>
+            <h1 id="loginTitle">Masuk untuk mengelola data</h1>
+            <p class="muted">Gunakan password aplikasi yang telah disimpan aman di Google Apps Script.</p>
+            <form id="loginForm" novalidate>
+                <label for="password">Password aplikasi</label>
+                <div class="password-wrap">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    <button id="togglePassword" class="icon-button" type="button" aria-label="Tampilkan password">Lihat</button>
+                </div>
+                <button class="button primary full" type="submit">Masuk</button>
+            </form>
+            <p id="loginStatus" class="status" role="alert" aria-live="polite"></p>
+        </section>
+    </main>
 
-<div class="container">
+    <div id="appView" class="app-shell" hidden>
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Spreadsheet Manager</p>
+                <h1>Kelola Data Spreadsheet</h1>
+            </div>
+            <button id="logoutButton" class="button ghost" type="button">Keluar</button>
+        </header>
 
-    <div class="label">
-        WELCOME TO OUR WEBSITE
+        <section class="toolbar" aria-label="Kontrol data">
+            <div class="search-wrap">
+                <label for="searchInput">Cari data</label>
+                <input id="searchInput" type="search" placeholder="Ketik untuk mencari...">
+            </div>
+            <button id="refreshButton" class="button ghost" type="button">Segarkan</button>
+            <button id="addButton" class="button primary" type="button">Tambah Data</button>
+        </section>
+
+        <section class="content-card">
+            <div class="content-heading">
+                <div>
+                    <h2>Data Spreadsheet</h2>
+                    <p id="recordCount" class="muted">Memuat data...</p>
+                </div>
+                <p id="appStatus" class="status" role="status" aria-live="polite"></p>
+            </div>
+            <div id="loadingState" class="empty-state" hidden>Memuat data...</div>
+            <div id="emptyState" class="empty-state" hidden>Tidak ada data yang cocok.</div>
+            <div id="tableWrap" class="table-wrap" hidden>
+                <table>
+                    <thead><tr id="tableHead"></tr></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <nav id="pagination" class="pagination" aria-label="Navigasi halaman"></nav>
+        </section>
     </div>
 
-    <h1>
-        Selamat Datang
-    </h1>
-
-    <h2 style="color:#1768a6; font-size:20px;">
-        Komite PPI-PPRA RSUP Surabaya
-    </h2>
-
-    <p>
-        Selamat datang di pusat informasi Pencegahan
-        dan Pengendalian Infeksi RSUP Surabaya.
-        Website ini hadir sebagai media informasi,
-        edukasi, dan kolaborasi dalam mendukung
-        penerapan praktik pencegahan dan pengendalian
-        infeksi secara konsisten dan berkelanjutan.
-    </p>
-
-    <p>
-        Bersama kita membangun budaya keselamatan,
-        meningkatkan mutu pelayanan kesehatan,
-        serta mewujudkan lingkungan rumah sakit
-        yang aman bagi pasien, tenaga kesehatan,
-        dan seluruh pengunjung.
-    </p>
-
-    <div class="tagline">
-        Prevent Infection, Protect Everyone,
-        Improve Patient Safety.
+    <div id="editorModal" class="modal" hidden>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">Form Data</p>
+                    <h2 id="editorTitle">Tambah Data</h2>
+                </div>
+                <button id="closeEditor" class="icon-button" type="button" aria-label="Tutup">Tutup</button>
+            </div>
+            <form id="editorForm">
+                <div id="editorFields" class="editor-fields"></div>
+                <p id="editorStatus" class="status" role="alert" aria-live="polite"></p>
+                <div class="modal-actions">
+                    <button id="cancelEditor" class="button ghost" type="button">Batal</button>
+                    <button id="saveEditor" class="button primary" type="submit">Simpan</button>
+                </div>
+            </form>
+        </section>
     </div>
-
-    <footer>
-        © 2026 Komite PPI-PPRA RSUP Surabaya
-    </footer>
-
-</div>
-
 </body>
 </html>
